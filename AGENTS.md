@@ -11,3 +11,4 @@
 
 - Passport data lives in an in-memory store (src/lib/store.ts) seeded from src/data; why: front-end prototype with dummy data, no backend.
 - Warranty rules (expiry, H-30/H-7 reminders, status) live in src/lib/warranty.ts with tests; why: keeps business rules in one testable place.
+- Phantom/Solana wallet (Devnet) is provided at root via src/components/nc/wallet.tsx; use usePhantomAddress/useOwnerWallet instead of CURRENT_USER.wallet; why: single source for the owner address.

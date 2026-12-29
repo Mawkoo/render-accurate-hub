@@ -1,0 +1,66 @@
+[
+  {
+    "id": "NC-01",
+    "judul": "Isi bukti on-chain",
+    "jenis": "sistem",
+    "kata_kunci": ["memo", "isi", "tercatat", "on-chain", "hash", "receipt"],
+    "isi": "Bukti on-chain NotaChain berupa transaksi Memo di Solana Devnet dengan isi NotaChain|id paspor|receipt hash. Memo tidak memuat tanggal garansi, status garansi, atau data nota lain.",
+    "sumber": "Desain NotaChain"
+  },
+  {
+    "id": "NC-02",
+    "judul": "Arti bukti on-chain",
+    "jenis": "batas sistem",
+    "kata_kunci": ["arti", "bukti", "asli", "palsu", "jamin", "berubah"],
+    "isi": "Memo yang cocok hanya berarti data yang di-hash tidak berubah sejak dicatat. Ini tidak membuktikan nota atau barangnya asli.",
+    "sumber": "Desain NotaChain"
+  },
+  {
+    "id": "NC-03",
+    "judul": "Wallet pencatat",
+    "jenis": "sistem",
+    "kata_kunci": ["wallet", "pencatat", "pemilik", "owner", "beda", "penanda tangan"],
+    "isi": "Wallet pencatat adalah wallet yang menandatangani transaksi Memo. Kalau berbeda dengan owner wallet paspor, tandai perlu dicek tanpa menebak penyebabnya.",
+    "sumber": "Desain NotaChain"
+  },
+  {
+    "id": "NC-04",
+    "judul": "Waktu pencatatan",
+    "jenis": "sistem",
+    "kata_kunci": ["waktu", "kapan", "tanggal", "dicatat", "block"],
+    "isi": "Waktu pencatatan diambil dari blockchain, bukan dari browser pengguna. Waktu ini menunjukkan kapan hash dicatat, bukan kapan barang dibeli.",
+    "sumber": "Desain NotaChain"
+  },
+  {
+    "id": "NC-05",
+    "judul": "Status garansi",
+    "jenis": "sistem",
+    "kata_kunci": ["status", "garansi", "active", "expired", "claimed", "transferred", "habis", "aktif"],
+    "isi": "Status ada empat: Active, Claimed, Transferred, Expired. Active yang tanggal berakhirnya sudah lewat ditampilkan sebagai Expired. Status dihitung aplikasi dari tanggal berakhir, tidak dibaca dari blockchain.",
+    "sumber": "Desain NotaChain"
+  },
+  {
+    "id": "NC-06",
+    "judul": "Cek nomor seri fisik",
+    "jenis": "panduan",
+    "kata_kunci": ["seri", "nomor", "fisik", "barang", "cocokkan", "serial"],
+    "isi": "Nomor seri di barang fisik tidak bisa dicek AI atau blockchain. Pembeli perlu mencocokkannya sendiri dengan nomor seri di paspor sebelum bertransaksi.",
+    "sumber": "Desain NotaChain"
+  },
+  {
+    "id": "NC-07",
+    "judul": "Klaim garansi",
+    "jenis": "kebijakan",
+    "kata_kunci": ["klaim", "diklaim", "mengklaim", "brand", "vendor", "service", "syarat", "ditolak", "rusak", "retak", "layar"],
+    "isi": "NotaChain tidak menentukan syarat klaim. Diterima atau tidaknya klaim fisik mengikuti kebijakan brand atau vendor, jadi tanyakan ke brand.",
+    "sumber": "Desain NotaChain"
+  },
+    {
+    "id": "NC-08",
+    "judul": "Transfer kepemilikan",
+    "jenis": "sistem",
+    "kata_kunci": ["transfer", "ditransfer", "pindah", "pemindahan", "dijual", "penjual", "pemilik", "riwayat", "penerima", "pengirim"],
+    "isi": "Transfer kepemilikan dicatat sebagai transaksi Memo di Solana Devnet dengan format NotaChain|TRANSFER|id paspor|wallet pengirim|wallet penerima. Transaksi ditandatangani wallet pengirim lewat Phantom. Chain hanya membuktikan siapa yang menandatangani dan isi memonya. Memo tidak punya aturan akses, jadi siapa pun bisa menulis memo transfer untuk id paspor apa pun. Karena itu pengirim dicocokkan dengan pemilik awal yang tercatat saat penerbitan.",
+    "sumber": "Desain NotaChain"
+  }
+]

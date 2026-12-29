@@ -9,6 +9,7 @@ import { Notice, PageHeader } from "@/components/nc/ui";
 import { passportStore } from "@/lib/store";
 import { computeExpiry } from "@/lib/warranty";
 import { CURRENT_USER } from "@/data/dummy";
+import { useOwnerWallet } from "@/components/nc/wallet";
 import type { Receipt } from "@/data/types";
 
 export const Route = createFileRoute("/app/scan")({
@@ -36,6 +37,7 @@ function Scan() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [form, setForm] = useState<Omit<Receipt, "id">>(samples[0]!);
   const navigate = useNavigate();
+  const ownerWallet = useOwnerWallet();
 
   const onFile = (f?: File) => {
     if (!f) return;
@@ -57,9 +59,9 @@ function Scan() {
     passportStore.add({
       id, code, status: "Active",
       expiryDate: computeExpiry(form.purchaseDate, form.warrantyMonths),
-      ownerWallet: CURRENT_USER.wallet,
+      ownerWallet,
       receipt: { ...form, id: "r" + id },
-      history: [{ wallet: CURRENT_USER.wallet, ownerName: CURRENT_USER.name, date: new Date().toISOString().slice(0, 10) }],
+      history: [{ wallet: ownerWallet, ownerName: CURRENT_USER.name, date: new Date().toISOString().slice(0, 10) }],
     });
     toast.success("Paspor garansi dibuat");
     navigate({ to: "/app/warranties/$id", params: { id } });

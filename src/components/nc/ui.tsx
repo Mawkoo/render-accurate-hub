@@ -27,11 +27,16 @@ const statusStyle: Record<WarrantyStatus | "Valid" | "Tidak Valid", string> = {
   "Tidak Valid": "bg-destructive text-destructive-foreground border-destructive",
 };
 
+const statusLabel: Partial<Record<WarrantyStatus | "Valid" | "Tidak Valid", string>> = {
+  Valid: "Hash Cocok",
+  "Tidak Valid": "Hash Tidak Cocok",
+};
+
 export function StatusBadge({ status }: { status: WarrantyStatus | "Valid" | "Tidak Valid" }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium", statusStyle[status])}>
       <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {status}
+      {statusLabel[status] ?? status}
     </span>
   );
 }

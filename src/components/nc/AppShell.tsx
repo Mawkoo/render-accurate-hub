@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, LogOut, type LucideIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "./ui";
+import { ConnectPhantomButton, useOwnerWallet, usePhantomAddress } from "./wallet";
 
 export interface NavItem {
   to: string;
@@ -34,6 +35,8 @@ function NavList({ items, onNavigate }: { items: NavItem[]; onNavigate?: (() => 
 export function AppShell({ items, role, user, children }: { items: NavItem[]; role: string; user: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const phantom = usePhantomAddress();
+  const wallet = useOwnerWallet();
   const side = (onNav?: () => void) => (
     <div className="flex h-full flex-col bg-sidebar p-4 text-sidebar-foreground">
       <Link to="/" className="mb-8 px-2 pt-2" onClick={onNav}>
@@ -43,6 +46,9 @@ export function AppShell({ items, role, user, children }: { items: NavItem[]; ro
       <NavList items={items} onNavigate={onNav} />
       <div className="mt-auto rounded-lg bg-sidebar-accent p-3">
         <div className="truncate text-sm font-medium">{user}</div>
+        <div className="mt-1 truncate font-mono text-[11px] text-sidebar-foreground/60" title={wallet}>
+          {phantom ? "Phantom · " : "Dummy · "}{wallet}
+        </div>
         <button
           onClick={() => navigate({ to: "/login" })}
           className="mt-2 inline-flex items-center gap-1.5 text-xs text-sidebar-foreground/70 hover:text-sidebar-primary"
@@ -55,11 +61,14 @@ export function AppShell({ items, role, user, children }: { items: NavItem[]; ro
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">{side()}</aside>
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/90 px-4 py-3 backdrop-blur lg:hidden">
-        <Logo />
-        <button aria-label="Buka menu" onClick={() => setOpen(true)} className="rounded-lg border p-2">
-          <Menu className="h-5 w-5" />
-        </button>
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b bg-background/90 px-4 py-3 backdrop-blur lg:ml-64 lg:justify-end lg:px-8">
+        <div className="lg:hidden"><Logo /></div>
+        <div className="flex items-center gap-2">
+          <ConnectPhantomButton size="sm" />
+          <button aria-label="Buka menu" onClick={() => setOpen(true)} className="rounded-lg border p-2 lg:hidden">
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </header>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-72 border-0 p-0">
